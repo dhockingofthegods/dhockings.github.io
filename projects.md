@@ -1,8 +1,8 @@
 ---
-layout: page
+layout: single
 title: Projects
 permalink: /projects/
-published: false
+published: true
 ---
 
 ## Dự án tiêu biểu

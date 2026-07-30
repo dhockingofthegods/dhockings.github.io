@@ -1,11 +1,11 @@
 title: "Tên của bạn"
 description: "Trang cá nhân + blog"
-url: "https://your-username.github.io"
+url: "https://dhockings.github.io"
 baseurl: ""
 
 # Use Minimal Mistakes remote theme for a nicer look
 remote_theme: mmistakes/minimal-mistakes
-theme: null
+minimal_mistakes_skin: "contrast"
 
 # Site settings
 language: vi
@@ -22,6 +22,8 @@ navigation:
 
 # Plugins allowed on GitHub Pages (keep minimal)
 plugins:
+  - jekyll-remote-theme
+  - jekyll-include-cache
   - jekyll-feed
 
 # Minimal Mistakes options

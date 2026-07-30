@@ -1,8 +1,8 @@
 ---
-layout: page
+layout: single
 title: Blog
 permalink: /blog/
-published: false
+published: true
 ---
 
 {% for post in site.posts %}
