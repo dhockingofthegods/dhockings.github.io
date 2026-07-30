@@ -1,0 +1,20 @@
+title: "Tên của bạn"
+description: "Trang cá nhân + blog"
+url: "https://your-username.github.io"
+baseurl: ""
+
+# Theme mặc định của GitHub Pages
+theme: minima
+
+# Cấu hình bài viết
+markdown: kramdown
+permalink: /blog/:year/:month/:day/:title/
+
+# Header menu
+header_pages:
+  - projects.md
+  - blog.md
+
+# Build settings
+plugins:
+  - jekyll-feed
