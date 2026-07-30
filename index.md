@@ -1,6 +1,7 @@
 ---
 layout: home
 title: Trang chủ
+published: false
 ---
 
 Xin chào, mình là **Your Name**.

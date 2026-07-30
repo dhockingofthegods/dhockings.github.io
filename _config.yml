@@ -1,20 +1,45 @@
-title: "Tên của bạn"
-description: "Trang cá nhân + blog"
+lang: vi-VN
+timezone: Asia/Ho_Chi_Minh
+
+title: "Your Name"
+tagline: "Portfolio và blog kỹ thuật"
+description: "Trang cá nhân để giới thiệu dự án và viết blog kỹ thuật."
+
+# Cập nhật lại username thật của bạn trước khi deploy
 url: "https://your-username.github.io"
 baseurl: ""
 
-# Theme mặc định của GitHub Pages
-theme: minima
+# Chirpy theme (dùng remote_theme cho GitHub Pages)
+remote_theme: cotes2020/jekyll-theme-chirpy
 
-# Cấu hình bài viết
-markdown: kramdown
-permalink: /blog/:year/:month/:day/:title/
+github:
+  username: your-username
 
-# Header menu
-header_pages:
-  - projects.md
-  - blog.md
+social:
+  name: Your Name
+  email: your-email@example.com
+  links:
+    - https://github.com/your-username
 
-# Build settings
+theme_mode: light
+
+paginate: 10
+
+kramdown:
+  syntax_highlighter: rouge
+
+defaults:
+  - scope:
+      path: ""
+      type: posts
+    values:
+      toc: true
+      comments: false
+
 plugins:
+  - jekyll-remote-theme
+  - jekyll-paginate
   - jekyll-feed
+  - jekyll-seo-tag
+  - jekyll-sitemap
+  - jekyll-include-cache
