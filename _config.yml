@@ -3,18 +3,28 @@ description: "Trang cá nhân + blog"
 url: "https://your-username.github.io"
 baseurl: ""
 
-# Sử dụng theme minima có sẵn của GitHub Pages
-theme: minima
+# Use Minimal Mistakes remote theme for a nicer look
+remote_theme: mmistakes/minimal-mistakes
+theme: null
 
-# Cấu hình bài viết
-markdown: kramdown
-permalink: /blog/:year/:month/:day/:title/
+# Site settings
+language: vi
+permalink: /:categories/:year/:month/:day/:title/
 
-# Header menu
-header_pages:
-  - projects.md
-  - blog.md
+# Author
+author:
+  name: "Your Name"
+  email: your-email@example.com
 
-# Build settings
+# Navigation (see _data/navigation.yml)
+navigation:
+  show: true
+
+# Plugins allowed on GitHub Pages (keep minimal)
 plugins:
   - jekyll-feed
+
+# Minimal Mistakes options
+minimal_mistakes_search: "yes"
+show_related_posts: true
+excerpt_separator: "\n\n"
