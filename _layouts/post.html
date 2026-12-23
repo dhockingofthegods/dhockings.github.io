@@ -1,0 +1,102 @@
+---
+layout: default
+---
+{% assign words = content | number_of_words %}
+{% assign reading_time = words | divided_by: 200 | plus: 1 %}
+{% assign show_toc = true %}
+{% if page.toc == false %}{% assign show_toc = false %}{% endif %}
+
+<div class="article-shell{% if show_toc %} has-toc{% endif %}">
+  <article class="article-main">
+    <header class="article-header">
+      <nav class="article-breadcrumb" aria-label="Vị trí trang">
+        {% if page.section == 'notes' %}
+          <a href="{{ '/notes/' | relative_url }}">← Notes</a>
+        {% else %}
+          <a href="{{ '/writing/' | relative_url }}">← Writing</a>
+        {% endif %}
+      </nav>
+      <h1 class="article-title">{{ page.title }}</h1>
+      {% if page.subtitle %}
+        <p class="article-subtitle">{{ page.subtitle }}</p>
+      {% endif %}
+      <div class="article-meta">
+        <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%Y-%m-%d" }}</time>
+        <span aria-hidden="true">·</span>
+        <span>~{{ reading_time }} phút đọc</span>
+        {% if page.section == 'notes' %}
+          <span aria-hidden="true">·</span>
+          <span class="meta-kind">Digital Garden Note</span>
+        {% endif %}
+      </div>
+      {% if page.tldr %}
+        <div class="tldr-box">
+          <span class="tldr-label">TL;DR</span>
+          <p>{{ page.tldr }}</p>
+        </div>
+      {% endif %}
+    </header>
+
+    {% if show_toc %}
+      <details class="toc-mobile" id="toc-mobile" hidden>
+        <summary>Mục lục bài viết</summary>
+        <nav class="toc-nav" aria-label="Mục lục bài viết"></nav>
+      </details>
+    {% endif %}
+
+    <div class="prose" id="article-prose">
+      {{ content }}
+    </div>
+
+    <footer class="article-footer">
+      {% if page.tags and page.tags.size > 0 %}
+        <div class="tag-list">
+          {% for tag in page.tags %}
+            {% if page.section == 'notes' %}
+              <a class="tag-pill" href="{{ '/notes/' | relative_url }}?tag={{ tag | uri_escape }}">#{{ tag }}</a>
+            {% else %}
+              <a class="tag-pill" href="{{ '/writing/' | relative_url }}?tag={{ tag | uri_escape }}">#{{ tag }}</a>
+            {% endif %}
+          {% endfor %}
+        </div>
+      {% endif %}
+
+      {% if page.bibtex %}
+        <details class="bibtex-details">
+          <summary>Citation (BibTeX)</summary>
+          <div class="bibtex-block">
+            <pre><code>{{ page.bibtex }}</code></pre>
+          </div>
+        </details>
+      {% endif %}
+
+      {% if page.previous.url or page.next.url %}
+        <nav class="post-pager" aria-label="Bài viết liên tiếp">
+          {% if page.previous.url %}
+            <a class="pager-link pager-prev" href="{{ page.previous.url | relative_url }}">
+              <span class="pager-label">← Bài trước</span>
+              <span class="pager-title">{{ page.previous.title }}</span>
+            </a>
+          {% else %}
+            <span></span>
+          {% endif %}
+          {% if page.next.url %}
+            <a class="pager-link pager-next" href="{{ page.next.url | relative_url }}">
+              <span class="pager-label">Bài tiếp →</span>
+              <span class="pager-title">{{ page.next.title }}</span>
+            </a>
+          {% endif %}
+        </nav>
+      {% endif %}
+    </footer>
+  </article>
+
+  {% if show_toc %}
+    <aside class="toc-sidebar" id="toc-sidebar" aria-label="Mục lục" hidden>
+      <div class="toc-sticky">
+        <p class="toc-heading">Trên trang này</p>
+        <nav class="toc-nav" aria-label="Mục lục bài viết"></nav>
+      </div>
+    </aside>
+  {% endif %}
+</div>

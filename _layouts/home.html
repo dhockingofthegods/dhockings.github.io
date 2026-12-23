@@ -1,0 +1,103 @@
+---
+layout: default
+---
+<div class="container container-narrow">
+  <section class="hero" aria-labelledby="hero-title">
+    <p class="hero-kicker">{{ site.author.name }} · @{{ site.author.handle }}</p>
+    <h1 id="hero-title" class="hero-title">Robotics, SLAM &amp; Phân tích bài báo khoa học.</h1>
+    <p class="hero-lead">
+      Ghi chép kỹ thuật tối giản về robot chân, ước lượng trạng thái, điều khiển và học robot — tập trung bóc tách bản chất toán học, chi tiết triển khai và khoảng cách từ mô phỏng ra thực tế.
+    </p>
+    <div class="hero-links">
+      <a class="btn-link btn-primary" href="{{ '/papers/' | relative_url }}">Đọc Paper Dissections →</a>
+      <a class="btn-link" href="https://github.com/{{ site.author.github }}" target="_blank" rel="noopener noreferrer">GitHub</a>
+      <a class="btn-link" href="{{ '/feed.xml' | relative_url }}">RSS</a>
+      <button type="button" class="btn-link btn-link-button" data-open-search>Tìm kiếm <kbd>/</kbd></button>
+    </div>
+  </section>
+
+  <section class="home-section" aria-label="Khám phá theo chủ đề">
+    <div class="section-head">
+      <h2>Chủ đề</h2>
+    </div>
+    <div class="topic-strip">
+      <a class="topic-pill" href="{{ '/papers/?tag=SLAM' | relative_url }}">SLAM &amp; LIO</a>
+      <a class="topic-pill" href="{{ '/papers/?tag=Diffusion' | relative_url }}">Diffusion Policy</a>
+      <a class="topic-pill" href="{{ '/papers/?tag=IEKF' | relative_url }}">IEKF</a>
+      <a class="topic-pill" href="{{ '/writing/?tag=Sim-to-Real' | relative_url }}">Sim-to-Real</a>
+      <a class="topic-pill" href="{{ '/writing/?tag=Locomotion' | relative_url }}">Locomotion</a>
+      <a class="topic-pill" href="{{ '/notes/' | relative_url }}">Lie Groups &amp; Math</a>
+    </div>
+  </section>
+
+  {% assign papers_sorted = site.papers | sort: "date" | reverse %}
+  {% if papers_sorted.size > 0 %}
+  <section class="home-section" aria-labelledby="section-papers">
+    <div class="section-head">
+      <h2 id="section-papers">Paper Dissections</h2>
+      <a class="section-more" href="{{ '/papers/' | relative_url }}">Tất cả ({{ papers_sorted.size }}) →</a>
+    </div>
+    <ul class="paper-list">
+      {% for item in papers_sorted limit: 4 %}
+      <li class="paper-row">
+        <div class="paper-row-meta">
+          <time datetime="{{ item.date | date_to_xmlschema }}">{{ item.date | date: "%Y-%m-%d" }}</time>
+          {% if item.paper_venue %}
+            <span class="venue-badge">{{ item.paper_venue }}{% if item.paper_year %} {{ item.paper_year }}{% endif %}</span>
+          {% endif %}
+        </div>
+        <a class="paper-row-title" href="{{ item.url | relative_url }}">{{ item.title }}</a>
+        {% if item.tldr %}
+          <p class="paper-row-tldr">{{ item.tldr }}</p>
+        {% endif %}
+      </li>
+      {% endfor %}
+    </ul>
+  </section>
+  {% endif %}
+
+  {% assign notes_sorted = site.notes | sort: "date" | reverse %}
+  <section class="home-section" aria-labelledby="section-writing">
+    <div class="section-head">
+      <h2 id="section-writing">Writing &amp; Notes</h2>
+      <a class="section-more" href="{{ '/writing/' | relative_url }}">Xem archive →</a>
+    </div>
+    <ul class="post-list">
+      {% for post in site.posts limit: 5 %}
+      <li class="post-row">
+        <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%Y-%m-%d" }}</time>
+        <a class="post-row-title" href="{{ post.url | relative_url }}">{{ post.title }}</a>
+        <span class="row-kind">Post</span>
+      </li>
+      {% endfor %}
+      {% for note in notes_sorted limit: 3 %}
+      <li class="post-row">
+        <time datetime="{{ note.date | date_to_xmlschema }}">{{ note.date | date: "%Y-%m-%d" }}</time>
+        <a class="post-row-title" href="{{ note.url | relative_url }}">{{ note.title }}</a>
+        <span class="row-kind row-kind-note">Note</span>
+      </li>
+      {% endfor %}
+    </ul>
+  </section>
+
+  {% assign featured_projects = site.data.projects | where: "featured", true %}
+  {% if featured_projects.size > 0 %}
+  <section class="home-section" aria-labelledby="section-projects">
+    <div class="section-head">
+      <h2 id="section-projects">Selected Projects</h2>
+      <a class="section-more" href="{{ '/projects/' | relative_url }}">Tất cả →</a>
+    </div>
+    <div class="project-grid">
+      {% for project in featured_projects limit: 4 %}
+      <a class="project-card" href="{{ project.repo }}" target="_blank" rel="noopener noreferrer">
+        <div class="project-card-head">
+          <span class="project-name">{{ project.name }}</span>
+          <span class="project-lang">{{ project.language }}</span>
+        </div>
+        <p class="project-summary">{{ project.summary }}</p>
+      </a>
+      {% endfor %}
+    </div>
+  </section>
+  {% endif %}
+</div>

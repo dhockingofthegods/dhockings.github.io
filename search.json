@@ -1,0 +1,51 @@
+---
+layout: null
+sitemap: false
+---
+[
+{%- assign first_item = true -%}
+{%- assign papers_sorted = site.papers | sort: "date" | reverse -%}
+{%- for item in papers_sorted -%}
+  {%- unless first_item -%},{%- endunless -%}
+  {%- assign first_item = false -%}
+  {
+    "title": {{ item.title | jsonify }},
+    "url": {{ item.url | relative_url | jsonify }},
+    "date": {{ item.date | date: "%Y-%m-%d" | jsonify }},
+    "kind": "Paper",
+    "venue": {{ item.paper_venue | default: "" | jsonify }},
+    "tags": {{ item.tags | default: empty | jsonify }},
+    "tldr": {{ item.tldr | default: "" | jsonify }},
+    "excerpt": {{ item.content | strip_html | normalize_whitespace | truncate: 200 | jsonify }}
+  }
+{%- endfor -%}
+{%- for item in site.posts -%}
+  {%- unless first_item -%},{%- endunless -%}
+  {%- assign first_item = false -%}
+  {
+    "title": {{ item.title | jsonify }},
+    "url": {{ item.url | relative_url | jsonify }},
+    "date": {{ item.date | date: "%Y-%m-%d" | jsonify }},
+    "kind": "Post",
+    "venue": "",
+    "tags": {{ item.tags | default: empty | jsonify }},
+    "tldr": {{ item.tldr | default: "" | jsonify }},
+    "excerpt": {{ item.content | strip_html | normalize_whitespace | truncate: 200 | jsonify }}
+  }
+{%- endfor -%}
+{%- assign notes_sorted = site.notes | sort: "date" | reverse -%}
+{%- for item in notes_sorted -%}
+  {%- unless first_item -%},{%- endunless -%}
+  {%- assign first_item = false -%}
+  {
+    "title": {{ item.title | jsonify }},
+    "url": {{ item.url | relative_url | jsonify }},
+    "date": {{ item.date | date: "%Y-%m-%d" | jsonify }},
+    "kind": "Note",
+    "venue": "",
+    "tags": {{ item.tags | default: empty | jsonify }},
+    "tldr": {{ item.tldr | default: "" | jsonify }},
+    "excerpt": {{ item.content | strip_html | normalize_whitespace | truncate: 200 | jsonify }}
+  }
+{%- endfor -%}
+]

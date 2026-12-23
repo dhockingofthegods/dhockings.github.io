@@ -1,0 +1,41 @@
+- name: legged-lio-slam
+  repo: https://github.com/dhockingofthegods/legged-lio-slam
+  summary: "Hệ thống LiDAR-Inertial Odometry và SLAM cho robot chân."
+  language: C++
+  tags: [Robotics, SLAM, LIO]
+  featured: true
+
+- name: legged-terrain-nav
+  repo: https://github.com/dhockingofthegods/legged-terrain-nav
+  summary: "Điều hướng và lập kế hoạch di chuyển trên địa hình phức tạp cho robot chân."
+  language: C++
+  tags: [Robotics, Navigation, Planning]
+  featured: true
+
+- name: multi_floor_fleet_nav
+  repo: https://github.com/dhockingofthegods/multi_floor_fleet_nav
+  summary: "Điều hướng đội robot đa tầng trong môi trường tòa nhà thực tế."
+  language: Python
+  tags: [Fleet Nav, Robotics, Autonomy]
+  featured: true
+
+- name: ElectronBot
+  repo: https://github.com/dhockingofthegods/ElectronBot
+  summary: "Hệ thống robot để bàn tích hợp thị giác và điều khiển nhúng."
+  language: C++/Embedded
+  tags: [Robotics, Embedded, Hardware]
+  featured: true
+
+- name: opencvsharp-yolo-industrial
+  repo: https://github.com/dhockingofthegods/opencvsharp-yolo-industrial
+  summary: "Pipeline phát hiện vật thể YOLO với OpenCvSharp cho kiểm tra sản phẩm công nghiệp."
+  language: C#
+  tags: [Computer Vision, YOLO, Industrial]
+  featured: false
+
+- name: wildfire_detection_with_super_resolution
+  repo: https://github.com/dhockingofthegods/wildfire_detection_with_super_resolution_for_CAN_Gov
+  summary: "Phát hiện cháy rừng kết hợp Super-Resolution trên dữ liệu cảnh quan Canada."
+  language: Python
+  tags: [Deep Learning, Super-Resolution, Remote Sensing]
+  featured: false

@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="{{ site.lang | default: 'vi' }}">
+<head>
+  {% include head.html %}
+</head>
+<body class="{% if page.layout == 'post' or page.layout == 'paper' %}is-article{% endif %}">
+  <a class="skip-link" href="#main-content">Chuyển đến nội dung chính</a>
+  {% if page.layout == 'post' or page.layout == 'paper' %}
+    <div class="reading-progress" id="reading-progress" aria-hidden="true"></div>
+  {% endif %}
+  {% include header.html %}
+  <main id="main-content" class="site-main">
+    {{ content }}
+  </main>
+  {% include footer.html %}
+  {% include search-dialog.html %}
+  {% include scripts.html %}
+</body>
+</html>

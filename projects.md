@@ -1,20 +1,31 @@
 ---
-layout: single
+layout: page
 title: Projects
+lead: "Một số dự án mã nguồn mở tiêu biểu về robot chân, SLAM, điều hướng và thị giác máy tính."
 permalink: /projects/
-published: true
+section: projects
+math: false
 ---
 
-## Dự án tiêu biểu
+<div class="project-grid">
+  {% for project in site.data.projects %}
+  <a class="project-card" href="{{ project.repo }}" target="_blank" rel="noopener noreferrer">
+    <div class="project-card-head">
+      <span class="project-name">{{ project.name }}</span>
+      <span class="project-lang">{{ project.language }}</span>
+    </div>
+    <p class="project-summary">{{ project.summary }}</p>
+    {% if project.tags and project.tags.size > 0 %}
+      <div class="project-tags">
+        {% for tag in project.tags %}
+          <span class="mini-tag">#{{ tag }}</span>
+        {% endfor %}
+      </div>
+    {% endif %}
+  </a>
+  {% endfor %}
+</div>
 
-### 1) Tên dự án A
-- Mô tả ngắn: dự án làm gì
-- Công nghệ: Java/Python/JS
-- Link: https://github.com/your-username/project-a
-
-### 2) Tên dự án B
-- Mô tả ngắn: dự án làm gì
-- Công nghệ: ...
-- Link: https://github.com/your-username/project-b
-
-> Bạn chỉ cần copy block này để thêm dự án mới.
+<p style="margin-top: 28px; color: var(--text-muted); font-size: 0.92rem;">
+  Xem toàn bộ repositories trên <a href="https://github.com/{{ site.author.github }}" target="_blank" rel="noopener noreferrer">github.com/{{ site.author.github }} ↗</a>.
+</p>

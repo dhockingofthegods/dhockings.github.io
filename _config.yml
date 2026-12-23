@@ -1,32 +1,72 @@
-title: "Tên của bạn"
-description: "Trang cá nhân + blog"
-url: "https://dhockings.github.io"
-baseurl: ""
+title: "dhockings"
+tagline: "Robotics, SLAM, Control & Paper Dissections"
+description: "Ghi chép kỹ thuật, phân tích bài báo khoa học về Robotics, SLAM, Điều khiển và AI ứng dụng."
+url: "https://dhockingofthegods.github.io"
+baseurl: "/dhockings.github.io"
+lang: "vi"
+timezone: "Asia/Ho_Chi_Minh"
+future: true
 
-# Use Minimal Mistakes remote theme for a nicer look
-remote_theme: mmistakes/minimal-mistakes
-minimal_mistakes_skin: "contrast"
-
-# Site settings
-language: vi
-permalink: /:categories/:year/:month/:day/:title/
-
-# Author
 author:
-  name: "Your Name"
-  email: your-email@example.com
+  name: "Nguyen Dac Hoc"
+  handle: "dhockingofthegods"
+  email: "dhocliveforever@gmail.com"
+  github: "dhockingofthegods"
 
-# Navigation (see _data/navigation.yml)
-navigation:
-  show: true
+markdown: kramdown
+kramdown:
+  input: GFM
+  hard_wrap: false
+  math_engine: mathjax
+  syntax_highlighter: rouge
+  syntax_highlighter_opts:
+    block:
+      line_numbers: false
 
-# Plugins allowed on GitHub Pages (keep minimal)
+permalink: /writing/:year/:month/:day/:title/
+
+collections:
+  papers:
+    output: true
+    permalink: /papers/:name/
+  notes:
+    output: true
+    permalink: /notes/:name/
+
+defaults:
+  - scope:
+      path: ""
+      type: "posts"
+    values:
+      layout: "post"
+      math: true
+      toc: true
+      section: "writing"
+  - scope:
+      path: ""
+      type: "papers"
+    values:
+      layout: "paper"
+      math: true
+      toc: true
+      section: "papers"
+  - scope:
+      path: ""
+      type: "notes"
+    values:
+      layout: "post"
+      math: true
+      toc: false
+      section: "notes"
+
 plugins:
-  - jekyll-remote-theme
-  - jekyll-include-cache
   - jekyll-feed
+  - jekyll-seo-tag
+  - jekyll-sitemap
 
-# Minimal Mistakes options
-minimal_mistakes_search: "yes"
-show_related_posts: true
-excerpt_separator: "\n\n"
+feed:
+  path: feed.xml
+
+exclude:
+  - README.md
+  - _templates/

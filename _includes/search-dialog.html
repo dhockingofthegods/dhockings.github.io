@@ -1,0 +1,20 @@
+<dialog id="search-dialog" class="search-dialog" data-search-url="{{ '/search.json' | relative_url }}" aria-label="Tìm kiếm bài viết">
+  <div class="search-dialog-panel">
+    <div class="search-input-row">
+      <svg class="search-input-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="11" cy="11" r="8"></circle>
+        <path d="m21 21-4.3-4.3"></path>
+      </svg>
+      <input type="search" id="search-input" class="search-input" placeholder="Tìm bài báo, chủ đề, tag (vd: FAST-LIO2, Diffusion, SO(3))..." autocomplete="off" spellcheck="false" aria-label="Từ khóa tìm kiếm">
+      <button type="button" class="search-close-btn" id="search-close" aria-label="Đóng tìm kiếm">Esc</button>
+    </div>
+    <div class="search-results" id="search-results" role="listbox" aria-label="Kết quả tìm kiếm">
+      <p class="search-empty">Nhập từ khóa để tìm trong Papers, Writing và Notes.</p>
+    </div>
+    <div class="search-footer">
+      <span><kbd>↑</kbd><kbd>↓</kbd> di chuyển</span>
+      <span><kbd>Enter</kbd> mở bài</span>
+      <span><kbd>Esc</kbd> đóng</span>
+    </div>
+  </div>
+</dialog>

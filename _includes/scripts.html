@@ -1,0 +1,8 @@
+{% if page.math != false %}
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+{% endif %}
+{% if page.mermaid == true %}
+<script defer src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js" crossorigin="anonymous"></script>
+{% endif %}
+<script defer src="{{ '/assets/js/main.js' | relative_url }}"></script>

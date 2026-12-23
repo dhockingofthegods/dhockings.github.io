@@ -1,0 +1,144 @@
+---
+layout: default
+---
+{% assign words = content | number_of_words %}
+{% assign reading_time = words | divided_by: 200 | plus: 1 %}
+{% assign show_toc = true %}
+{% if page.toc == false %}{% assign show_toc = false %}{% endif %}
+
+<div class="article-shell{% if show_toc %} has-toc{% endif %}">
+  <article class="article-main">
+    <header class="article-header">
+      <nav class="article-breadcrumb" aria-label="Vị trí trang">
+        <a href="{{ '/papers/' | relative_url }}">← Paper Dissections</a>
+      </nav>
+      <h1 class="article-title">{{ page.title }}</h1>
+      <div class="article-meta">
+        <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%Y-%m-%d" }}</time>
+        <span aria-hidden="true">·</span>
+        <span>~{{ reading_time }} phút đọc</span>
+        {% if page.paper_venue %}
+          <span aria-hidden="true">·</span>
+          <span class="venue-badge">{{ page.paper_venue }}{% if page.paper_year %} {{ page.paper_year }}{% endif %}</span>
+        {% endif %}
+      </div>
+
+      <section class="paper-spec-card" aria-label="Thông tin bài báo gốc">
+        {% if page.paper_title %}
+          <p class="paper-spec-title">{{ page.paper_title }}</p>
+        {% endif %}
+        <dl class="paper-spec-grid">
+          {% if page.paper_authors %}
+            <div>
+              <dt>Tác giả</dt>
+              <dd>{{ page.paper_authors }}</dd>
+            </div>
+          {% endif %}
+          {% if page.paper_venue or page.paper_year %}
+            <div>
+              <dt>Venue</dt>
+              <dd>{{ page.paper_venue }}{% if page.paper_year %} ({{ page.paper_year }}){% endif %}</dd>
+            </div>
+          {% endif %}
+        </dl>
+        {% if page.paper_arxiv or page.paper_pdf or page.paper_code or page.paper_project %}
+          <div class="paper-spec-actions">
+            {% if page.paper_arxiv %}
+              <a class="spec-btn" href="{{ page.paper_arxiv }}" target="_blank" rel="noopener noreferrer">arXiv / PDF ↗</a>
+            {% endif %}
+            {% if page.paper_pdf %}
+              <a class="spec-btn" href="{{ page.paper_pdf }}" target="_blank" rel="noopener noreferrer">PDF ↗</a>
+            {% endif %}
+            {% if page.paper_code %}
+              <a class="spec-btn" href="{{ page.paper_code }}" target="_blank" rel="noopener noreferrer">Code ↗</a>
+            {% endif %}
+            {% if page.paper_project %}
+              <a class="spec-btn" href="{{ page.paper_project }}" target="_blank" rel="noopener noreferrer">Project Page ↗</a>
+            {% endif %}
+          </div>
+        {% endif %}
+      </section>
+
+      {% if page.tldr %}
+        <div class="tldr-box">
+          <span class="tldr-label">TL;DR</span>
+          <p>{{ page.tldr }}</p>
+        </div>
+      {% endif %}
+    </header>
+
+    {% if show_toc %}
+      <details class="toc-mobile" id="toc-mobile" hidden>
+        <summary>Mục lục bài viết</summary>
+        <nav class="toc-nav" aria-label="Mục lục bài viết"></nav>
+      </details>
+    {% endif %}
+
+    <div class="prose" id="article-prose">
+      {{ content }}
+    </div>
+
+    <footer class="article-footer">
+      {% if page.tags and page.tags.size > 0 %}
+        <div class="tag-list">
+          {% for tag in page.tags %}
+            <a class="tag-pill" href="{{ '/papers/' | relative_url }}?tag={{ tag | uri_escape }}">#{{ tag }}</a>
+          {% endfor %}
+        </div>
+      {% endif %}
+
+      {% if page.bibtex %}
+        <details class="bibtex-details">
+          <summary>Citation (BibTeX)</summary>
+          <div class="bibtex-block">
+            <pre><code>{{ page.bibtex }}</code></pre>
+          </div>
+        </details>
+      {% endif %}
+
+      {% assign papers_sorted = site.papers | sort: "date" | reverse %}
+      {% assign prev_paper = nil %}
+      {% assign next_paper = nil %}
+      {% for item in papers_sorted %}
+        {% if item.url == page.url %}
+          {% assign prev_idx = forloop.index0 | plus: 1 %}
+          {% assign next_idx = forloop.index0 | minus: 1 %}
+          {% if prev_idx < papers_sorted.size %}
+            {% assign prev_paper = papers_sorted[prev_idx] %}
+          {% endif %}
+          {% if next_idx >= 0 %}
+            {% assign next_paper = papers_sorted[next_idx] %}
+          {% endif %}
+        {% endif %}
+      {% endfor %}
+
+      {% if prev_paper or next_paper %}
+        <nav class="post-pager" aria-label="Bài phân tích liên tiếp">
+          {% if prev_paper %}
+            <a class="pager-link pager-prev" href="{{ prev_paper.url | relative_url }}">
+              <span class="pager-label">← Paper trước</span>
+              <span class="pager-title">{{ prev_paper.title }}</span>
+            </a>
+          {% else %}
+            <span></span>
+          {% endif %}
+          {% if next_paper %}
+            <a class="pager-link pager-next" href="{{ next_paper.url | relative_url }}">
+              <span class="pager-label">Paper tiếp →</span>
+              <span class="pager-title">{{ next_paper.title }}</span>
+            </a>
+          {% endif %}
+        </nav>
+      {% endif %}
+    </footer>
+  </article>
+
+  {% if show_toc %}
+    <aside class="toc-sidebar" id="toc-sidebar" aria-label="Mục lục" hidden>
+      <div class="toc-sticky">
+        <p class="toc-heading">Trên trang này</p>
+        <nav class="toc-nav" aria-label="Mục lục bài viết"></nav>
+      </div>
+    </aside>
+  {% endif %}
+</div>
