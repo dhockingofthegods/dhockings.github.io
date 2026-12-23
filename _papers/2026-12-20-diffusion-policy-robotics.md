@@ -33,7 +33,7 @@ Diffusion Policy giải quyết tận gốc bằng cách học **trường gradi
 ## 2. Sơ đồ luồng suy luận (Receding Horizon Action Chunking)
 
 ```mermaid
-flowchart LR
+flowchart TD
   OBS["Observation Sequence (T_o steps)"] --> ENC["Vision & State Encoder"]
   NOISE["Gaussian Noise A_t^K"] --> DENOISE["Iterative Denoising (k = K ... 1)"]
   ENC --> DENOISE
@@ -66,9 +66,9 @@ Huấn luyện hoàn toàn ổn định và giống hệt DDPM tiêu chuẩn —
 
 $$\mathcal{L}(\theta) = \mathbb{E} \left[ \left\| \boldsymbol{\varepsilon}^k - \boldsymbol{\varepsilon}_\theta \left( \mathbf{O}_t, \, \mathbf{A}_t^0 + \boldsymbol{\varepsilon}^k, \, k \right) \right\|^2 \right]$$
 
-<div class="callout callout-note">
-  <span class="callout-title">Tại sao ổn định hơn Energy-Based Models (IBC)?</span>
-  Thay vì phải lấy mẫu âm (negative sampling) rất nhạy cảm như Implicit Behavior Cloning, Diffusion học trực tiếp trên dự đoán nhiễu với hàm mất mát MSE đơn giản — ổn định trong cả không gian hành động chiều cao (nhiều khớp, bimanual).
+<div class="callout callout-note" markdown="1">
+<span class="callout-title">Tại sao ổn định hơn Energy-Based Models (IBC)?</span>
+Thay vì phải lấy mẫu âm (negative sampling) rất nhạy cảm như Implicit Behavior Cloning, Diffusion học trực tiếp trên dự đoán nhiễu với hàm mất mát MSE đơn giản — ổn định trong cả không gian hành động chiều cao (nhiều khớp, bimanual).
 </div>
 
 ## 4. Minh họa vòng lặp suy luận tối giản (PyTorch)

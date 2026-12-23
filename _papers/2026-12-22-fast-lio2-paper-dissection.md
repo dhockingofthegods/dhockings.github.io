@@ -36,9 +36,13 @@ FAST-LIO2 đặt ra hai cải tiến gọn nhưng cực kỳ hiệu quả: đăn
 ## 2. Kiến trúc tổng thể
 
 ```mermaid
-flowchart LR
-  IMU["IMU (200-500 Hz)"] --> PROP["Forward Propagation & Back-propagation"]
-  LIDAR["LiDAR Raw Points"] --> DS["Voxel Downsample"]
+flowchart TD
+  subgraph Sensors["Input"]
+    IMU["IMU (200-500 Hz)"]
+    LIDAR["LiDAR Raw Points"]
+  end
+  IMU --> PROP["Forward Propagation & Back-propagation"]
+  LIDAR --> DS["Voxel Downsample"]
   DS --> UNDIST["Motion Undistortion"]
   PROP --> UNDIST
   UNDIST --> KNN["k-NN on ikd-Tree"]
@@ -88,9 +92,9 @@ Khi $$m \approx 1000\text{--}3000$$ điểm và chiều trạng thái $$n = 18$$
 
 $$\mathbf{K} = \left( \mathbf{H}^T \mathbf{R}_m^{-1} \mathbf{H} + \mathbf{P}^{-1} \right)^{-1} \mathbf{H}^T \mathbf{R}_m^{-1}$$
 
-<div class="callout callout-intuition">
-  <span class="callout-title">Intuition</span>
-  Ma trận cần nghịch đảo thu nhỏ từ kích thước <strong>số điểm quét</strong> ($$m \times m$$) về kích thước <strong>vector trạng thái</strong> ($$n \times n$$). Hơn nữa, vì nhiễu từng điểm LiDAR độc lập nên $$\mathbf{R}_m$$ là ma trận đường chéo — phép tính $$\mathbf{H}^T \mathbf{R}_m^{-1} \mathbf{H}$$ chỉ là phép cộng dồn từng dòng Jacobian, dễ song song hóa trên CPU.
+<div class="callout callout-intuition" markdown="1">
+<span class="callout-title">Intuition</span>
+Ma trận cần nghịch đảo thu nhỏ từ kích thước **số điểm quét** ($$m \times m$$) về kích thước **vector trạng thái** ($$n \times n$$). Hơn nữa, vì nhiễu từng điểm LiDAR độc lập nên $$\mathbf{R}_m$$ là ma trận đường chéo — phép tính $$\mathbf{H}^T \mathbf{R}_m^{-1} \mathbf{H}$$ chỉ là phép cộng dồn từng dòng Jacobian, dễ song song hóa trên CPU.
 </div>
 
 Độ phức tạp cập nhật giảm từ $$O(m^3)$$ xuống $$O(m n^2 + n^3)$$. Với $$n \le 24$$, $$n^3$$ gần như tức thời.

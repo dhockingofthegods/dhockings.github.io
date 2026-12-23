@@ -52,11 +52,11 @@ Thêm một mục vào `_data/projects.yml`.
 
 - **Toán học (KaTeX):** Do Jekyll sử dụng bộ phân tích `kramdown` (`math_engine: mathjax`), hãy dùng **`$$...$$`** cho cả công thức inline lẫn display (với display math, đặt công thức trên dòng riêng có dòng trống trước/sau). Cách này tránh việc Markdown hiểu nhầm dấu gạch dưới `_` thành chữ in nghiêng.
 - **Sơ đồ (Mermaid):** Đặt `mermaid: true` trong front matter của bài viết và dùng block code `` ```mermaid ``. Sơ đồ tự động đồng bộ theo giao diện sáng/tối.
-- **Hộp gọi ý (Callout):**
+- **Hộp gọi ý (Callout):** thêm `markdown="1"` để Jekyll Kramdown xử lý Markdown và công thức toán inline bên trong:
   ```html
-  <div class="callout callout-intuition">
-    <span class="callout-title">Intuition</span>
-    Nội dung giải thích trực giác...
+  <div class="callout callout-intuition" markdown="1">
+  <span class="callout-title">Intuition</span>
+  Nội dung giải thích trực giác...
   </div>
   ```
   Các biến thể có sẵn: `callout-note`, `callout-intuition`, `callout-warning`, `callout-tip`.

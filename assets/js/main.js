@@ -551,6 +551,12 @@
     });
 
     searchInput.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') {
+        e.preventDefault();
+        closeSearch();
+        return;
+      }
+
       var items = searchResults ? Array.prototype.slice.call(searchResults.querySelectorAll('.search-result-item')) : [];
       if (!items.length) return;
 

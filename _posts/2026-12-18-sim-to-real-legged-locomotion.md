@@ -13,7 +13,7 @@ Một policy RL đạt phần thưởng rất cao trong mô phỏng song song v�
 ## 1. Sơ đồ các điểm rò rỉ giữa Sim và Real
 
 ```mermaid
-flowchart LR
+flowchart TD
   OBS["Real Sensors (IMU, Encoders)"] --> LAT["Pipeline Delay (5-25 ms)"]
   LAT --> POL["Policy Network (50 Hz)"]
   POL --> CMD["Target Joint Pos / Torque"]
@@ -38,9 +38,9 @@ Trên phần cứng thật, bạn luôn gặp:
 - **Ma sát tĩnh, ma sát nhớt và độ rơ hộp số (backlash)**.
 - **Sụt áp nguồn pin** khiến mô-men cực đại giảm dần khi pin yếu.
 
-<div class="callout callout-tip">
-  <span class="callout-title">Kinh nghiệm thực tế</span>
-  Đừng chỉ random mỗi `Kp`/`Kd`. Hãy đo đường cong đáp ứng bước (step response) của đúng một khớp thật trên bàn thử, khớp lại mô hình actuator (hoặc Actuator Network) rồi mới huấn luyện policy.
+<div class="callout callout-tip" markdown="1">
+<span class="callout-title">Kinh nghiệm thực tế</span>
+Đừng chỉ random mỗi `Kp`/`Kd`. Hãy đo đường cong đáp ứng bước (step response) của đúng một khớp thật trên bàn thử, khớp lại mô hình actuator (hoặc Actuator Network) rồi mới huấn luyện policy.
 </div>
 
 ### 2.2. Độ trễ điều khiển & Đồng bộ thời gian
